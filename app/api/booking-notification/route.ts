@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { SALON } from '@/config/salon'
 
 interface CartItem {
   title: string
@@ -73,14 +74,14 @@ export async function POST(req: NextRequest) {
     const html = `
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New Booking – Grace Salon</title></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New Booking – ${SALON.name}</title></head>
 <body style="margin:0;padding:0;background:#0a0a0a;font-family:'Inter',Arial,sans-serif;color:#e5e5e5;">
   <table width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;margin:32px auto;background:#111;border-radius:20px;overflow:hidden;border:1px solid #1e1e1e;">
 
     <!-- Header -->
     <tr>
       <td style="background:linear-gradient(135deg,#1a1200 0%,#2a1f00 50%,#1a1200 100%);padding:36px 40px;text-align:center;border-bottom:1px solid #D4AF37/30;">
-        <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#D4AF37;font-weight:700;">Grace Salon</p>
+        <p style="margin:0 0 6px;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#D4AF37;font-weight:700;">${SALON.name}</p>
         <h1 style="margin:0;font-size:26px;font-weight:700;color:#fff;line-height:1.2;">New Booking Received! 🎉</h1>
         <p style="margin:10px 0 0;font-size:13px;color:#a0892a;">Booking ref: <strong style="color:#D4AF37;">${bookingId.slice(0, 8).toUpperCase()}</strong></p>
       </td>
@@ -192,7 +193,7 @@ export async function POST(req: NextRequest) {
     <!-- Footer -->
     <tr>
       <td style="padding:20px 40px;border-top:1px solid #1e1e1e;text-align:center;">
-        <p style="margin:0;font-size:11px;color:#444;">Grace Salon · Premium Beauty &amp; Wellness</p>
+        <p style="margin:0;font-size:11px;color:#444;">${SALON.name} · ${SALON.tagline}</p>
       </td>
     </tr>
 
@@ -206,7 +207,7 @@ export async function POST(req: NextRequest) {
 
     // ── 1. Owner notification email ────────────────────────────────────────
     const { data: emailData, error: sendError } = await resend.emails.send({
-      from: 'Grace Salon <bookings@graceunisalon.com>',
+      from: `${SALON.name} <${process.env.BOOKING_FROM_EMAIL ?? 'bookings@yoursalon.com'}>`,
       to: ownerEmail,
       subject: `🎉 New Booking: ${customerName} — ${formattedDate} at ${time}`,
       html,
@@ -223,14 +224,14 @@ export async function POST(req: NextRequest) {
       const customerHtml = `
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking Confirmed – Grace Salon</title></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Booking Confirmed – ${SALON.name}</title></head>
 <body style="margin:0;padding:0;background:#0a0a0a;font-family:'Inter',Arial,sans-serif;color:#e5e5e5;">
   <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:32px auto;background:#111;border-radius:20px;overflow:hidden;border:1px solid #1e1e1e;">
 
     <!-- Header -->
     <tr>
       <td style="background:linear-gradient(135deg,#1a1200 0%,#2a1f00 50%,#1a1200 100%);padding:40px;text-align:center;">
-        <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#D4AF37;font-weight:700;">Grace Salon</p>
+        <p style="margin:0 0 8px;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:#D4AF37;font-weight:700;">${SALON.name}</p>
         <h1 style="margin:0 0 8px;font-size:28px;font-weight:700;color:#fff;">Booking Confirmed! ✨</h1>
         <p style="margin:0;font-size:14px;color:#a0892a;">Thank you, <strong style="color:#D4AF37;">${customerName}</strong>!</p>
       </td>
@@ -292,8 +293,8 @@ export async function POST(req: NextRequest) {
         </table>
 
         <p style="margin:0;font-size:12px;color:#555;text-align:center;line-height:1.6;">
-          Grace Salon · Premium Beauty &amp; Wellness<br>
-          <a href="https://graceunisalon.com" style="color:#D4AF37;text-decoration:none;">graceunisalon.com</a>
+          ${SALON.name} · ${SALON.tagline}<br>
+          <a href="https://yoursalon.com" style="color:#D4AF37;text-decoration:none;">yoursalon.com</a>
         </p>
 
       </td>
@@ -303,9 +304,9 @@ export async function POST(req: NextRequest) {
 </html>`
 
       const { error: custError } = await resend.emails.send({
-        from: 'Grace Salon <bookings@graceunisalon.com>',
+        from: `${SALON.name} <${process.env.BOOKING_FROM_EMAIL ?? 'bookings@yoursalon.com'}>`,
         to: customerEmail,
-        subject: `✨ Booking Confirmed – ${formattedDate} at ${time} | Grace Salon`,
+        subject: `✨ Booking Confirmed – ${formattedDate} at ${time} | ${SALON.name}`,
         html: customerHtml,
       })
 

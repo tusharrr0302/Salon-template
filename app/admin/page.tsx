@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
 import type { Service, Booking, Coupon } from '@/types/database'
 import { formatPrice } from '@/lib/utils'
+import { SALON } from '@/config/salon'
 
 const CATEGORIES = [
   'Facials & Clean Up', 'Waxing', 'Bleach', 'Body Care',
@@ -271,7 +272,7 @@ export default function AdminDashboard() {
       {/* ── Mobile Header ───────────────────────────────────────── */}
       <div className="md:hidden flex items-center justify-between p-4 bg-[#0D0D0D] border-b border-white/5 sticky top-0 z-30">
         <div className="flex items-center gap-3">
-          <Image src="/logo.png" alt="Grace Salon Logo" width={100} height={30} style={{ height: 'auto' }} className="object-contain" />
+          <Image src="/logo.png" alt={`${SALON.name} Logo`} width={100} height={30} style={{ height: 'auto' }} className="object-contain" />
           <p className="text-gray-400 text-[10px] uppercase tracking-widest font-semibold mt-1">Admin</p>
         </div>
         <button onClick={() => setSidebarOpen(true)} className="p-2 text-white bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
@@ -291,7 +292,7 @@ export default function AdminDashboard() {
           <Link href="/" className="flex items-center gap-3 group shrink-0" title="Go to main website">
             <Image
               src="/logo.png"
-              alt="Grace Salon Logo"
+              alt={`${SALON.name} Logo`}
               width={120}
               height={40}
               style={{ height: 'auto' }}
